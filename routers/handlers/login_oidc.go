@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"log/slog"
 	"net/http"
+	"net/url"
 	"slices"
 	"strings"
 	"time"
@@ -336,9 +337,16 @@ func (*ApiHandler) handleIdentityError(err error, existing_issuers []string, con
 				allowed_providers.WriteString(provider_name)
 			}
 
+			params := url.Values{};
+			params.Set("reason","bad_identity")
+			params.Set("allowed",allowed_providers.String())
+			params.Set("email",userInfo.Email)
+			params.Set("sub",userInfo.Subject)
+			params.Set("issuer",conf.Issuer)
+
 			// Identity not registered.
 			// Should reject oauth, ask user to login with correct identity first, then connect provider when logged in
-			c.Redirect(http.StatusFound, fmt.Sprintf("/failure?reason=bad_identity&allowed=%s&email=%s", allowed_providers.String(), userInfo.Email))
+			c.Redirect(http.StatusFound, fmt.Sprintf("/failure?%s",params.Encode()))
 			return
 		}
 		// Edge case here, the user has this identity registered but with as different subject.
@@ -360,8 +368,13 @@ func (*ApiHandler) handleIdentityError(err error, existing_issuers []string, con
 			}
 			allowed_providers.WriteString(provider_name)
 		}
-
-		c.Redirect(http.StatusFound, fmt.Sprintf("/failure?reason=bad_subject&expected=%s&received=%s&email=%s&allowed=%s", identity.Subject, userInfo.Subject, userInfo.Email, allowed_providers.String()))
+		params := url.Values{}
+		params.Set("reason", "bad_subject")
+		params.Set("expected", identity.Subject)
+		params.Set("received", userInfo.Subject)
+		params.Set("email", userInfo.Email)
+		params.Set("allowed", allowed_providers.String())
+		c.Redirect(http.StatusFound, "/failure?"+params.Encode())
 		return
 	} else {
 		// Generic catch all error
