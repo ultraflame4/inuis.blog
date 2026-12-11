@@ -49,7 +49,7 @@
 			<a
 				href={resolve('/me/editor?hid=[hid]', post)}
 				class="font-semibold underline"
-				target="_blank">{post.Title}</a
+				>{post.Title}</a
 			>
 
 			<p class="my-0 text-sm text-ink-light">{post.Summary.slice(0, 96)}...</p>
