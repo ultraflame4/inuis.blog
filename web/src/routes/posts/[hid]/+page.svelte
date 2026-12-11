@@ -3,6 +3,7 @@
 	import { MarkdownContent } from '#lib/markdown';
 	import { humanizeDate } from '#lib/utils.js';
 	import type { HeadingMeta } from '#lib/markdown/markdown.js';
+	import HeadingTree, { buildHeadingTree } from './HeadingTree.svelte';
 
 	const { data } = $props();
 	const post_data = $derived(data.post_data);
@@ -10,6 +11,7 @@
 	const author = $derived(post_data.User);
 
 	let headings = $state<HeadingMeta[]>([]);
+	const heading_tree = $derived(buildHeadingTree(headings));
 </script>
 
 <main class="mt-4 px-4">
@@ -40,14 +42,8 @@
 	<aside
 		class="sticky top-0 float-left mr-4 hidden max-h-screen w-64 overflow-auto border p-4 text-sm xl:block"
 	>
-		<h1 class="font-bold mb-2">Table of Contents</h1>
-		<ul class="md-content">
-			{#each headings as item}
-				<li class="tob-item text-sm" style="--level:{item.level-1}" data-first="{item.level==1}">
-					<a href={'#' + item.id}>{item.text}</a>
-				</li>
-			{/each}
-		</ul>
+		<h1 class="mb-2 font-bold">Table of Contents</h1>
+		<HeadingTree headings={heading_tree}></HeadingTree>
 	</aside>
 
 	<MarkdownContent
@@ -57,12 +53,3 @@
 	/>
 	<div class="my-8"></div>
 </main>
-
-<style>
-	.tob-item {
-	    margin-left: calc(var(--spacing) * var(--level) * 2);
-	}
-	.tob-item[data-first="false"]::before{
-	    content: '- ';
-	}
-</style>
