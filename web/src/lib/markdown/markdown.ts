@@ -2,8 +2,10 @@
 import { visit } from 'unist-util-visit';
 import * as unified from 'unified';
 import type * as mdast from 'mdast';
+import remarkGfm from 'remark-gfm';
+import * as _ from 'lodash-es';
 // Needed for typesscript support
-import type * as _ from 'remark-directive'
+import type * as __ from 'remark-directive'
 import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
 import rehypeStringify from 'rehype-stringify';
@@ -91,6 +93,70 @@ export const remarkCodeblock: unified.Plugin<void[], mdast.Root> = () => {
     }
 }
 
+const alertRegex = /^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]/i;
+export const remarkAlerts: unified.Plugin<any, mdast.Root> = () => {
+    return (tree) => {
+        visit(tree, "blockquote", (node) => {
+            // Check the first line for alerts.
+            const firstParagraph = node.children.find(x => x.type == "paragraph");
+            if (!firstParagraph) return
+            const firstNode = firstParagraph?.children[0]
+            const match = firstNode?.type == 'text' && firstNode.value.match(alertRegex);
+            if (!match) return
+
+            let [full, inner] = match
+            let variant = inner.toLowerCase()
+            let stripped = _.trim(firstNode.value.slice(full.length), "\n")
+            firstNode.value = stripped
+
+            // Trim the paragraph of newlines and whitespaces
+            firstParagraph.children = _.dropWhile(firstParagraph.children, x => {
+                if (x.type == "break") return true
+                if (x.type == "text" && x.value.length == 0) return true
+                return false
+            })
+
+            node.children = [
+                {
+                    type: "html",
+                    value: `<p class="md-alert alert-${variant}">${variant}</p>`
+                },
+                ...node.children
+            ]
+
+        })
+    }
+}
+
+
+export const remarkHeading: unified.Plugin<any, mdast.Root> = () => {
+
+    return (tree) => {
+        visit(tree, "heading", (node) => {
+            const text_content = node.children.reduce((a, b) => a + (b.type == "text" ? b.value : ''), "")
+            const slugified = _.kebabCase(text_content)
+            node.data = {
+
+                hProperties: {
+                    id: "h_" + slugified,
+                    className: ["md-heading"]
+                }
+            }
+
+        })
+    }
+}
+
+export const remarkAnchorHeading: unified.Plugin<any, mdast.Root> = () => {
+
+    return (tree) => {
+        visit(tree, "link", (node) => {
+            if (!node.url.startsWith("#")) return
+            node.url = "#h_" + node.url.slice(1)
+        })
+    }
+}
+
 
 
 export async function render_md(content: string) {
@@ -135,30 +201,7 @@ export function render_hast(content: string) {
         .use(remarkDirective)
         .use(remarkIconDirective)
         .use(remarkRehype, { allowDangerousHtml: true })
-        .use(rehypeInsertAttrs)
+
     // .use(rehypeStringify, { allowDangerousHtml: true })
     return processor.runSync(processor.parse(content));
-}
-
-
-export function highlightCode() {
-    const langs = new Set(Object.keys(bundledLanguages));
-    Array.from(document.querySelectorAll('.shiki-highlightme')).map(async (el) => {
-        let lang = el.querySelector("code")?.getAttribute('data-lang') ?? '';
-
-        if (!langs.has(lang)) {
-            lang = 'text';
-        }
-
-        const text = el.querySelector('code')!.textContent;
-        el.classList.remove('shiki-highlightme');
-        el.classList.add('shiki-highlighted');
-        try {
-            const html = await codeToHtml(text, { lang, theme: 'github-dark' });
-            // console.log('html', html);
-            el.outerHTML = html;
-        } catch (e) {
-            console.log('shiki', e);
-        }
-    });
 }
