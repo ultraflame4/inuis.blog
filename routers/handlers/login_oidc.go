@@ -338,7 +338,7 @@ func (*ApiHandler) handleIdentityError(err error, existing_issuers []string, con
 
 			// Identity not registered.
 			// Should reject oauth, ask user to login with correct identity first, then connect provider when logged in
-			c.Redirect(http.StatusFound, fmt.Sprintf("/failure?reason=bad_identity&allowed=%s&email=%s", allowed_providers.String(), userInfo.Email))
+			c.Redirect(http.StatusFound, fmt.Sprintf("/failure?reason=bad_identity&allowed=%s&email=%s&issuer=%s&sub=%s", allowed_providers.String(), userInfo.Email,conf.Issuer, userInfo.Subject))
 			return
 		}
 		// Edge case here, the user has this identity registered but with as different subject.
