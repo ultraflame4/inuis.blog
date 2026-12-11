@@ -13,7 +13,7 @@
 	// Its either they have children or don't.
 	const children = () => (node as any)?.children ?? [];
 
-	function asProps(properties: hast.Element['properties']) {
+	function asProps(properties: hast.Element['properties']): any {
 		return {
 			id: properties.id,
 			class: Array.isArray(properties.className)
@@ -36,10 +36,13 @@
 			checked: properties.checked,
 			selected: properties.selected,
 			readonly: properties.readOnly,
-
+			type: properties.type,
+			align: properties.align,
+			axis: properties.axis,
 			name: properties.name,
 			value: properties.value,
 			placeholder: properties.placeholder,
+			tabIndex: properties.tabIndex,
 
 			role: properties.role,
 
@@ -80,7 +83,7 @@
 	{/each}
 {:else if node.type === 'element'}
 	<!-- Type casted to any here to get rid of long type hint -->
-	{@const ele_props: any = asProps(node.properties)}
+	{@const ele_props = asProps(node.properties)}
 	<!-- Intercept rendering calls here -->
 	{#if node.properties?.className?.includes('md-heading')}
 		<!-- <svelte:element this={node.tagName!} {...node.properties}> -->
@@ -104,7 +107,7 @@
 				<CopyButton text={'wip'} />
 			</div>
 
-			<svelte:element this={"pre"} {...ele_props} class="shiki-highlightme">
+			<svelte:element this={'pre'} {...ele_props} class="shiki-highlightme">
 				{#each children() as child}
 					{@render _self(child)}
 				{/each}
