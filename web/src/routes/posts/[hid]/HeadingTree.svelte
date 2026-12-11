@@ -27,6 +27,8 @@
 </script>
 
 <script lang="ts">
+	import { cn } from 'cn';
+
 	import HeadingTree from './HeadingTree.svelte';
 	export type HeadingMeta = {
 		id: string;
@@ -38,18 +40,32 @@
 		children: HeadingTreeItem[];
 	};
 
-	let { headings }: { headings: HeadingTreeItem[] } = $props();
+	interface props {
+		headings: HeadingTreeItem[];
+		class?: string;
+		level?: number;
+	}
+	let { headings, class: class_, level = 0 }: props = $props();
+	let hidden = $state(level > 2);
 </script>
 
-<ul>
+{#if level > 0}
+	<button class="absolute left-0" onclick={() => (hidden = !hidden)}>{hidden ? '+' : '-'}</button>
+{/if}
+
+<ul class={cn('ml-0.5 border-l border-divider pl-2', class_)} {hidden}>
 	{#each headings as heading (heading.id)}
-		<li>
-			<a href="#{heading.id}">
+		<li class="relative">
+			<a
+				href="#{heading.id}"
+				class="md-anchor inline-block pl-3.5"
+				
+			>
 				{heading.text}
 			</a>
 
 			{#if heading.children.length > 0}
-				<HeadingTree headings={heading.children} />
+				<HeadingTree headings={heading.children} level={level + 1} />
 			{/if}
 		</li>
 	{/each}

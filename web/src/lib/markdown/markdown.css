@@ -105,18 +105,11 @@ ol {
     @apply mt-6 mb-3 md:mb-2 relative;
 }
 
-
+.md-anchor,
 .md-content a {
-    @apply text-link underline
+    @apply text-link underline hover:text-link-hover visited:text-link-visited
 }
 
-.md-content a:hover {
-    @apply text-link-hover
-}
-
-.md-content a:visited {
-    @apply text-link-visited
-}
 
 .md-content pre:not(.md-escape) {
     @apply p-2 overflow-auto
@@ -213,6 +206,7 @@ ol {
             transparent 2px,
             transparent 10px);
 }
+
 .md-content blockquote:has(> .alert-warning) {
     --color: var(--color-warning);
 }
