@@ -23,7 +23,7 @@
 			desc: () => `
             Found Account (email: ${queries.get('email')})
             Identity you are using is not connected to the your account!
-            Please login with these existing providers first
+            Please login with these existing providers first!
             `
 		},
 		bad_subject: {
@@ -157,8 +157,8 @@
 			{/each}
 		</div>
 	{:else}
-		<div class=" text-center font-mono">
-			<h3>[Game Over]</h3>
+		<div class=" text-center font-mono space-y-2 mt-8">
+			<h3 class="text-danger my-4">[Error: Game Over]</h3>
 			<p>No identity providers detected.</p>
 			<p>Please contact the administrator to recover access.</p>
 		</div>
