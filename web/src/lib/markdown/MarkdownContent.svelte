@@ -6,18 +6,24 @@
 
 	interface Props {
 		source: string;
+		onRendered?: (meta: Awaited<ReturnType<typeof render_hast>>) => void;
 		class?: string;
 	}
 
-	const { source, class: _class }: Props = $props();
+	const { source, class: _class, ...props }: Props = $props();
 
-	let tree_promise = $derived(render_hast(source));
+	let tree_promise = $derived(
+		render_hast(source).then((x) => {
+			props.onRendered?.(x);
+			return x;
+		})
+	);
 </script>
 
 <div class={cn('md-content h-fit max-w-full overflow-hidden', _class)}>
 	{#await tree_promise}
 		Loading markdown...
 	{:then tree}
-		<MarkdownNode node={tree} />
+		<MarkdownNode node={tree.hast} />
 	{/await}
 </div>

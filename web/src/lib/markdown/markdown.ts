@@ -134,16 +134,27 @@ export const remarkAlerts: unified.Plugin<any, mdast.Root> = () => {
 }
 
 
-export const remarkHeading: unified.Plugin<any, mdast.Root> = () => {
+export type HeadingMeta = {
+    id: string,
+    text: string
+    level: number
+}
+export const remarkHeading: unified.Plugin<any, mdast.Root> = (output_headings: HeadingMeta[]) => {
 
     return (tree) => {
         visit(tree, "heading", (node) => {
             const text_content = node.children.reduce((a, b) => a + (b.type == "text" ? b.value : ''), "")
             const slugified = _.kebabCase(text_content)
+            const id = "h_" + slugified
+            output_headings.push({
+                id,
+                text: text_content,
+                level: node.depth
+            })
             node.data = {
 
                 hProperties: {
-                    id: "h_" + slugified,
+                    id,
                     className: ["md-heading"]
                 }
 
@@ -204,13 +215,13 @@ export async function render_hast(content: string) {
         })
     }
 
-
+    const headings: HeadingMeta[] = []
 
     const processor = unified.unified()
         .use(remarkParse)
         .use(remarkFrontmatter, ['yaml', 'toml'])
         .use(remarkExtractFrontmatter)
-        .use(remarkHeading)
+        .use(remarkHeading, headings)
         .use(remarkAnchorHeading)
         .use(remarkCodeblock)
         .use(remarkAlerts)
@@ -227,5 +238,8 @@ export async function render_hast(content: string) {
             addLanguageClass: true
         })
         .use(parseLangData)
-    return await processor.run(processor.parse(content));
+    return {
+        hast: await processor.run(processor.parse(content)),
+        headings
+    };
 }
