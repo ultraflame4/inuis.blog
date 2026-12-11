@@ -89,10 +89,12 @@ export const remarkCodeblock: unified.Plugin<void[], mdast.Root> = () => {
             }
         })
 
+        const load_langs = []
         for (const node of nodes) {
             if (node.lang == null) continue
-            await loadHighlighterLang(node.lang)
+            load_langs.push(loadHighlighterLang(node.lang))
         }
+        await Promise.all(load_langs)
     }
 }
 
