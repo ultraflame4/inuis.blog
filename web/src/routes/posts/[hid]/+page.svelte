@@ -40,10 +40,12 @@
 		<p><span class="font-semibold">Updated</span>: {humanizeDate(post_data.UpdatedAt)}</p>
 	</header>
 	<aside
-		class="sticky top-0 float-left mr-4 hidden max-h-screen w-64 overflow-auto border p-4 text-sm xl:block"
+		class="sticky top-0 float-left mr-4 hidden max-h-screen w-64 overflow-auto py-1 text-sm xl:block"
 	>
-		<h1 class="mb-2 font-bold">Table of Contents</h1>
-		<HeadingTree headings={heading_tree} class="pl-0 border-l-0 ml-0"></HeadingTree>
+		<div class="border p-4">
+			<h1 class="mb-2 font-bold">Table of Contents</h1>
+			<HeadingTree headings={heading_tree} class="ml-0 border-l-0 pl-0"></HeadingTree>
+		</div>
 	</aside>
 
 	<MarkdownContent
