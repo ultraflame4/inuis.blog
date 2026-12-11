@@ -1,4 +1,7 @@
 <script lang="ts">
+    import '@fontsource-variable/inter';
+    import '@fontsource-variable/geist-mono';
+    
 	import './layout.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import { resolve } from '$app/paths';
@@ -9,7 +12,7 @@
 <header
 	class="relative z-20 flex h-(--navbar-height) items-center gap-2 border-b border-b-divider bg-paper px-4"
 >
-	<h1 class="text-xl text-ink"><a href="/">[{data.app_meta.brand_name}]</a></h1>
+	<h1 class="text-xl text-ink font-mono"><a href="/">[{data.app_meta.brand_name}]</a></h1>
 	{#if !data.user}
 		<div class="ml-auto"></div>
 		{#if data.app_meta.allow_signup}

@@ -10,7 +10,7 @@
 </script>
 
 <main class="mt-4 px-4">
-	<header class="mx-auto flex max-w-396 flex-wrap space-y-3  gap-x-4 max-md:text-xs">
+	<header class="mx-auto flex max-w-396 flex-wrap space-y-3  gap-x-4 max-md:text-xs font-mono">
 		{#if !post_data.AllowPublic}
 			<div
 				class="w-full border border-danger py-2 text-center text-danger"

@@ -1,9 +1,10 @@
 @import 'tailwindcss';
 @import '#lib/markdown/markdown.css';
 
+
 @layer base {
 	html {
-		@apply bg-paper font-mono text-ink;
+        @apply bg-paper text-ink;
 	}
 
 	* {
@@ -38,7 +39,8 @@ kbd {
 	--color-danger: var(--color-red-600);
     --color-warning: var(--color-orange-400);
 	--color-success: var(--color-green-600);
-
+    --default-font-family: 'Inter Variable', sans-serif;
+    --font-mono: 'Geist Mono Variable', monospaced;
 	/*
      * Warm, paper-like palette for a minimal blogging platform.
      * "Ink" for text, "Paper" for surfaces, "Amber" for accents.
@@ -123,7 +125,7 @@ kbd {
 }
 
 @utility btn{
-    @apply border-divider border px-2 py-1 bg-paper-muted hover:bg-paper-subtle;
+    @apply border-divider border px-2 py-1 bg-paper-muted hover:bg-paper-subtle font-mono;
 }
 /*Tiny buttons*/
 @utility btn-tiny {
