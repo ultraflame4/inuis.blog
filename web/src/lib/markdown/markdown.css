@@ -92,6 +92,7 @@ ol {
     list-style-type: none;
     @apply pl-0;
 }
+
 .md-content .md-heading:hover .md-heading-ref {
     @apply block
 }
@@ -199,6 +200,19 @@ ol {
     --color: var(--color-danger);
 }
 
+.md-content blockquote:has(> .alert-warning)::before,
+.md-content blockquote:has(> .alert-caution)::before {
+    content: ' ';
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 20%;
+    background: repeating-linear-gradient(30deg,
+            var(--color) 0px,
+            var(--color) 1px,
+            transparent 2px,
+            transparent 10px);
+}
 .md-content blockquote:has(> .alert-warning) {
     --color: var(--color-warning);
 }
