@@ -103,10 +103,10 @@
 		<div class="md-escape group relative rounded-md border my-4">
 			<div class="md-escape flex items-center gap-1 border-b border-divider p-1.5">
 				<div class="md-escape mr-auto bg-paper px-2 text-ink-muted">{node.data?.lang}</div>
-				<button class="md-escape my-0 btn btn-tiny rounded-sm font-mono text-xs" onclick={selectCode}>
+				<button class="md-escape my-0 btn btn-tiny rounded-sm font-mono text-sm" onclick={selectCode}>
 					Select
 				</button>
-				<CopyButton text={'wip'} class="text-xs rounded-sm" />
+				<CopyButton text={'wip'} class="text-sm rounded-sm" />
 			</div>
 
 			<svelte:element this={'pre'} {...ele_props}>
