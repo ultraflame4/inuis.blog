@@ -115,11 +115,12 @@
 		preview_content = raw.slice(content_offset);
 
 		if (view) {
-			let target = showPreview ? view.scrollDOM.scrollTop : elementPreview.scrollTop;
+			let target_p = showPreview ? (view.scrollDOM.scrollTop / view.scrollDOM.scrollHeight) : (elementPreview.scrollTop / elementPreview.scrollHeight);
+
 			setTimeout(() => {
-				elementPreview.scrollTop = target;
+				elementPreview.scrollTop = target_p * elementPreview.scrollHeight;
 				if (view) {
-					view.scrollDOM.scrollTop = target;
+					view.scrollDOM.scrollTop = target_p * view.scrollDOM.scrollHeight;
 				}
 			});
 		}
