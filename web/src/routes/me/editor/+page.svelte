@@ -180,7 +180,7 @@
 		class="m-0 w-full overflow-auto rounded-lg border px-4"
 		class:hidden={!showPreview}
 	>
-		<MarkdownContent source={preview_content} />
+		<MarkdownContent source={preview_content} class="w-full"/>
 	</div>
 	<div class="mt-4 flex flex-wrap gap-3 text-sm">
 		<button class="btn" disabled={saving_post != null || deleting_post != null} onclick={save_post}>
