@@ -94,7 +94,7 @@
 	{#if node.properties?.className?.includes('md-heading')}
 		<!-- <svelte:element this={node.tagName!} {...node.properties}> -->
 		<svelte:element this={node.tagName} {...ele_props} class="md-heading" id={node.properties.id}>
-			<a class="md-heading-ref" href="#{node.properties.id}">#</a>
+			<a class="md-heading-ref hide-mobile" href="#{node.properties.id}">#</a>
 			{#each children() as child}
 				{@render _self(child)}
 			{/each}

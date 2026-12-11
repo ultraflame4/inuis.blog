@@ -3,134 +3,146 @@
 
 
 @layer base {
-	html {
+    html {
         @apply bg-paper text-ink;
-	}
+    }
 
-	* {
-		box-sizing: border-box;
-		transition: inherit;
-	}
-	hr {
-		border-color: var(--color-divider);
-	}
-	select {
-		@apply rounded-full border bg-paper-muted p-1 px-1.5;
-	}
-	button {
-		@apply cursor-pointer;
-	}
+    * {
+        box-sizing: border-box;
+        transition: inherit;
+    }
+
+    hr {
+        border-color: var(--color-divider);
+    }
+
+    select {
+        @apply rounded-full border bg-paper-muted p-1 px-1.5;
+    }
+
+    button {
+        @apply cursor-pointer;
+    }
 }
 
 :root {
     /*font-size: 0.9rem;*/
-	--navbar-height: calc(13 * var(--spacing));
-	--footer-height: calc(12 * var(--spacing));
+    --navbar-height: calc(13 * var(--spacing));
+    --footer-height: calc(12 * var(--spacing));
     @apply text-[0.8rem] md:text-[0.9rem];
 }
 
 kbd {
-	@apply mx-0.5 border border-ink-muted bg-paper-muted px-1 font-mono text-xs;
-	-webkit-box-shadow: 1px 1px 0px 0px var(--color-ink-muted);
-	box-shadow: 1px 1px 0px 0px var(--color-ink-muted);
+    @apply mx-0.5 border border-ink-muted bg-paper-muted px-1 font-mono text-xs;
+    -webkit-box-shadow: 1px 1px 0px 0px var(--color-ink-muted);
+    box-shadow: 1px 1px 0px 0px var(--color-ink-muted);
 }
+
 @theme {
-	/* Common */
-	--color-danger: var(--color-red-600);
+    /* Common */
+    --color-danger: var(--color-red-600);
     --color-warning: var(--color-orange-400);
-	--color-success: var(--color-green-600);
+    --color-success: var(--color-green-600);
     --default-font-family: 'Inter Variable', sans-serif;
     --font-mono: 'Geist Mono Variable', monospaced;
-	/*
+    /*
      * Warm, paper-like palette for a minimal blogging platform.
      * "Ink" for text, "Paper" for surfaces, "Amber" for accents.
      */
 
-	/* Primary text — warm near-black, softer than pure #000 */
-	--color-ink: #292524;
-	--color-ink-light: #57534e;
-	--color-ink-muted: #78716c;
+    /* Primary text — warm near-black, softer than pure #000 */
+    --color-ink: #292524;
+    --color-ink-light: #57534e;
+    --color-ink-muted: #78716c;
 
-	/* Accent — warm amber for buttons and interactive elements */
-	--color-accent: #d97706;
-	--color-accent-light: #fef3c7;
-	--color-accent-dark: #92400e;
+    /* Accent — warm amber for buttons and interactive elements */
+    --color-accent: #d97706;
+    --color-accent-light: #fef3c7;
+    --color-accent-dark: #92400e;
 
-	/* Anchor links */
-	--color-link: #b45309;
-	--color-link-hover: #92400e;
-	--color-link-visited: #a16207;
-	/* Surfaces — warm off-white paper tones */
-	--color-paper: #faf8f5;
-	--color-paper-muted: #f0ede8;
-	--color-paper-subtle: #e7e5e4;
+    /* Anchor links */
+    --color-link: #b45309;
+    --color-link-hover: #92400e;
+    --color-link-visited: #a16207;
+    /* Surfaces — warm off-white paper tones */
+    --color-paper: #faf8f5;
+    --color-paper-muted: #f0ede8;
+    --color-paper-subtle: #e7e5e4;
 
-	/* Borders / dividers */
-	--color-divider: #d6d3d1;
-	--color-divider-light: #e7e5e4;
+    /* Borders / dividers */
+    --color-divider: #d6d3d1;
+    --color-divider-light: #e7e5e4;
 
-	/*
+    /*
      * Override Tailwind v4 default style variables.
      * These apply globally — bare `border`, `ring`, etc. pick up the theme.
      */
-	--default-border-color: var(--color-divider);
-	--default-ring-color: var(--color-accent);
+    --default-border-color: var(--color-divider);
+    --default-ring-color: var(--color-accent);
 }
 
 @media (prefers-color-scheme: dark) {
-	:root {
-		/* Common */
-		--color-danger: var(--color-red-400);
-		--color-success: var(--color-green-300);
+    :root {
+        /* Common */
+        --color-danger: var(--color-red-400);
+        --color-success: var(--color-green-300);
         --color-warning: var(--color-yellow-500);
-		/* Primary text — cool muted gray */
-		--color-ink: #e2e8f0;
-		--color-ink-light: #cbd5e1;
-		--color-ink-muted: #94a3b8;
+        /* Primary text — cool muted gray */
+        --color-ink: #e2e8f0;
+        --color-ink-light: #cbd5e1;
+        --color-ink-muted: #94a3b8;
 
-		/* Accent — pastel sky blue */
-		--color-accent: #93cce8;
-		--color-accent-light: #0c2d3f;
-		--color-accent-dark: #b8ddf0;
+        /* Accent — pastel sky blue */
+        --color-accent: #93cce8;
+        --color-accent-light: #0c2d3f;
+        --color-accent-dark: #b8ddf0;
 
-		/* Anchor links */
-		--color-link: #93cce8;
-		--color-link-hover: #b8ddf0;
-		--color-link-visited: #6faecb;
+        /* Anchor links */
+        --color-link: #93cce8;
+        --color-link-hover: #b8ddf0;
+        --color-link-visited: #6faecb;
 
-		/* Surfaces — near-black cool slate */
-		--color-paper: #0a0e14;
-		--color-paper-muted: #111827;
-		--color-paper-subtle: #1e293b;
+        /* Surfaces — near-black cool slate */
+        --color-paper: #0a0e14;
+        --color-paper-muted: #111827;
+        --color-paper-subtle: #1e293b;
 
-		/* Borders / dividers */
-		--color-divider: #3a495b;
-		--color-divider-light: #334155;
-	}
+        /* Borders / dividers */
+        --color-divider: #3a495b;
+        --color-divider-light: #334155;
+    }
 }
 
 /* Provides just enough min height to push footer all the way to the bottom.*/
 @utility min-h-page-content {
-	--temp-diff: calc(var(--footer-height) + var(--navbar-height));
-	min-height: calc(100svh - var(--temp-diff));
+    --temp-diff: calc(var(--footer-height) + var(--navbar-height));
+    min-height: calc(100svh - var(--temp-diff));
 }
 
 /* Makes the element fill the remaining height of the page after navbar*/
 @utility h-page-content {
-	height: calc(100svh - var(--navbar-height));
+    height: calc(100svh - var(--navbar-height));
 }
 
 @utility border {
-	border-color: var(--color-divider);
+    border-color: var(--color-divider);
 }
 
-@utility btn{
+@utility btn {
     @apply border-divider border px-2 py-1 bg-paper-muted hover:bg-paper-subtle font-mono;
 }
+
 /*Tiny buttons*/
 @utility btn-tiny {
     @apply pt-1.5;
 }
-@utility btn-danger{
-    @apply  text-danger border-danger hover:bg-danger hover:text-ink
+
+@utility btn-danger {
+    @apply text-danger border-danger hover:bg-danger hover:text-ink
+}
+
+@utility hide-mobile {
+    @media (hover: none) and (pointer: coarse) {
+        display: none !important;
+    }
 }
