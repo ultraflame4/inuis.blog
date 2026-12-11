@@ -21,6 +21,7 @@ import { createOnigurumaEngine } from 'shiki/engine/oniguruma';
 import rehypeShikiFromHighlighter from '@shikijs/rehype/core';
 import { bundledLanguages, createHighlighter, type BundledLanguage, type Highlighter } from 'shiki/bundle/full';
 import { type Nullish } from '../utils';
+import rehypeRaw from 'rehype-raw';
 
 
 
@@ -218,6 +219,7 @@ export async function render_hast(content: string) {
         .use(remarkDirective)
         .use(remarkIconDirective)
         .use(remarkRehype, { allowDangerousHtml: true })
+        .use(rehypeRaw)
         .use(rehypeShikiFromHighlighter, highlighter, {
             theme: "github-dark",
             addLanguageClass: true
