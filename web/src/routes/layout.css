@@ -129,7 +129,7 @@ kbd {
 }
 
 @utility btn {
-    @apply border-divider border px-2 py-1 bg-paper-muted hover:bg-paper-subtle font-mono;
+    @apply border-divider border px-2 py-1 bg-paper-muted hover:bg-paper-subtle font-mono disabled:opacity-50 disabled:pointer-events-none;
 }
 
 /*Tiny buttons*/
