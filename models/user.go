@@ -33,8 +33,8 @@ type UserIdentity struct {
 	// Auto delete user identity when user is deleted
 	User User `gorm:"constraint:OnUpdate:CASCADE,OnDelete:CASCADE;"`
 	Email *string `gorm:"index"`
-	Issuer string
-	Subject string `gorm:"uniqueIndex"`
+	Issuer string `gorm:"uniqueIndex:issuer_sub"`
+	Subject string `gorm:"uniqueIndex:issuer_sub"`
 }
 
 type UserSession struct {
