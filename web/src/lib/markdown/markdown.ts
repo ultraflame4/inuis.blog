@@ -168,11 +168,15 @@ declare module 'hast' {
     }
 }
 
-export const keepCustomMeta: unified.Plugin<any, hast.Root> = () => {
+export const readLangData: unified.Plugin<any, hast.Root> = () => {
 
     return (tree) => {
-        visit(tree, "element", (node) => {
-            let data = node.data ?? {}
+        visit(tree, "element", (node, _, parent) => {
+
+            if (parent?.type !== "element") return;
+
+
+            let data = parent.data ?? {}
 
             if (node.tagName === "code") {
                 data.lang = node.properties["data-lang"] as Nullish<string>
@@ -180,7 +184,7 @@ export const keepCustomMeta: unified.Plugin<any, hast.Root> = () => {
 
 
 
-            node.data = data
+            parent.data = data
 
 
         })
@@ -190,8 +194,11 @@ export const writeCustomAttrs: unified.Plugin<any, hast.Root> = () => {
 
     return (tree) => {
         visit(tree, "element", (node) => {
-            if (node.tagName == "code") {
-                console.log(node.data?.lang)
+            if (node.tagName == "pre") {
+                console.log(node.data?.lang, 'w')
+                node.data = {
+                    meta: "lang=" + node.data?.lang
+                }
                 node.properties["data-lang"] = node.data?.lang || undefined
             }
         })
@@ -225,11 +232,14 @@ export async function render_hast(content: string) {
         .use(remarkDirective)
         .use(remarkIconDirective)
         .use(remarkRehype, { allowDangerousHtml: true })
-        .use(keepCustomMeta)
+        .use(readLangData)
+        .use(writeCustomAttrs)
         .use(rehypeShikiFromHighlighter, highlighter, {
             theme: "github-dark",
             addLanguageClass: true,
+            // parseMetaString: (s, node, tree) => {
+            //     return null
+            // }
         })
-        .use(writeCustomAttrs)
     return await processor.run(processor.parse(content));
 }
