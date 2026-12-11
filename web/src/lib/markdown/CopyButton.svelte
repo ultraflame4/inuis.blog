@@ -2,15 +2,16 @@
 	import Icon from '@iconify/svelte';
 	import { cn } from 'cn';
 	interface Props {
-		text: string;
+		fetchTarget: (self: HTMLButtonElement & EventTarget) => HTMLElement;
 		class?: string;
 	}
 
-	const { text, class: class_ }: Props = $props();
+	const { fetchTarget: getParent, class: class_ }: Props = $props();
 
 	let isCopied = $state(false);
 	let timeout = null as number | null;
-	async function copyCode(text: string) {
+	async function copyCode(self: HTMLButtonElement & EventTarget) {
+		let text = getParent(self).textContent;
 		await navigator.clipboard.writeText(text);
 		isCopied = true;
 		resetState();
@@ -30,7 +31,7 @@
 		class_
 	)}
 	data-copied={isCopied || undefined}
-	onclick={() => copyCode(text)}
+	onclick={(e) => copyCode(e.currentTarget)}
 >
 	{#if isCopied}
 		Copied!

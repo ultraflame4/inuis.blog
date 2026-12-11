@@ -100,13 +100,19 @@
 			{/each}
 		</svelte:element>
 	{:else if node.tagName == 'pre'}
-		<div class="md-escape group relative rounded-md border my-4">
+		<div class="md-escape group relative my-4 rounded-md border">
 			<div class="md-escape flex items-center gap-1 border-b border-divider p-1.5">
 				<div class="md-escape mr-auto bg-paper px-2 text-ink-muted">{node.data?.lang}</div>
-				<button class="md-escape my-0 btn btn-tiny rounded-sm font-mono text-sm" onclick={selectCode}>
+				<button
+					class="md-escape my-0 rounded-sm btn btn-tiny font-mono text-sm"
+					onclick={selectCode}
+				>
 					Select
 				</button>
-				<CopyButton text={'wip'} class="text-sm rounded-sm" />
+				<CopyButton
+					fetchTarget={(s) => s.parentElement!.parentElement!.querySelector('pre')!}
+					class="rounded-sm text-sm"
+				/>
 			</div>
 
 			<svelte:element this={'pre'} {...ele_props}>
