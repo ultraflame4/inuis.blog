@@ -12,7 +12,9 @@
 	const { source, class: _class }: Props = $props();
 	let tree = $derived(render_hast(source));
 
-	$effect(()=>highlightCode())
+	$effect(()=>{
+	    setTimeout(()=>highlightCode())
+	})
 </script>
 
 <div class={cn('md-content h-fit max-w-full overflow-hidden', _class)}>
