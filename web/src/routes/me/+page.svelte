@@ -46,9 +46,7 @@
 				>{index + 1 + (data.user_posts.page - 1) * data.user_posts.per_page}.</span
 			>
 
-			<a
-				href={resolve('/me/editor?hid=[hid]', post)}
-				class="font-semibold underline"
+			<a href={`${resolve('/me/editor')}?hid=${post}`} class="font-semibold underline"
 				>{post.Title}</a
 			>
 
@@ -56,7 +54,7 @@
 
 			<div class="col-span-full row-3 m-0 flex gap-1 text-xs text-ink-muted">
 				<span>[{post.AllowPublic ? 'Public' : 'Private'}]</span>
-
+				
 				<a class="hover:underline" href={resolve('/posts/[hid]', post)}>[View]</a>
 
 				<span class="ml-auto">
