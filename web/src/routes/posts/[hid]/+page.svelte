@@ -14,8 +14,11 @@
 	const heading_tree = $derived(buildHeadingTree(headings));
 </script>
 
-<main class="mt-4 px-4">
-	<header class="mx-auto flex max-w-396 flex-wrap space-y-3 gap-x-4 font-mono max-md:text-xs">
+<main
+	class="mx-auto mt-4 max-w-600 gap-x-4 px-4 xl:grid"
+	style="grid-template-columns: 1fr 5fr 1fr;"
+>
+	<header class="col-span-full flex flex-wrap space-y-3 gap-x-4 font-mono max-md:text-xs">
 		{#if !post_data.AllowPublic}
 			<div
 				class="w-full border border-danger py-2 text-center text-danger"
@@ -40,7 +43,7 @@
 		<p><span class="font-semibold">Updated</span>: {humanizeDate(post_data.UpdatedAt)}</p>
 	</header>
 	<aside
-		class="sticky top-0 float-left mr-4 hidden max-h-screen w-64 overflow-auto py-1 text-sm xl:block"
+		class="sticky top-0 float-left hidden max-h-screen max-w-96 overflow-auto py-1 text-sm xl:block"
 	>
 		<div class="border p-4">
 			<h1 class="mb-2 font-bold">Table of Contents</h1>
@@ -50,7 +53,7 @@
 
 	<MarkdownContent
 		source={body}
-		class="mx-auto max-w-360  px-0 md:border md:px-8"
+		class="col-span-2 mx-auto  w-full px-0 md:border md:px-8"
 		onRendered={(meta) => (headings = meta.headings)}
 	/>
 	<div class="my-8"></div>
