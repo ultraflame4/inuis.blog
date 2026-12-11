@@ -48,7 +48,7 @@ export function waitTimeout(ms: number): Promise<void> {
  */
 export async function updateSearchParams(key: string, value: string | null | undefined) {
     // await invalidate('data:posts')
-    const searchParams = new URLSearchParams(page.url.searchParams);
+    const searchParams = new URLSearchParams(page.url.search);
     if (!nullish(value)) {
         searchParams.set(key, value);
     }
