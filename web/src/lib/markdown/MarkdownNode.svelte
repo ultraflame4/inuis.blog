@@ -107,7 +107,8 @@
 				<CopyButton text={'wip'} />
 			</div>
 
-			<svelte:element this={'pre'} {...ele_props} class="shiki-highlightme">
+			<svelte:element this={'pre'} {...ele_props}>
+			{JSON.stringify(ele_props)}
 				{#each children() as child}
 					{@render _self(child)}
 				{/each}

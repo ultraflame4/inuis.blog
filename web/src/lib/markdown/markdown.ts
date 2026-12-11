@@ -2,6 +2,7 @@
 import { visit } from 'unist-util-visit';
 import * as unified from 'unified';
 import type * as mdast from 'mdast';
+import type * as hast from 'hast';
 import remarkGfm from 'remark-gfm';
 import * as _ from 'lodash-es';
 // Needed for typesscript support
@@ -19,6 +20,7 @@ import { getIconUrl } from './icons';
 import { createOnigurumaEngine } from 'shiki/engine/oniguruma';
 import rehypeShikiFromHighlighter from '@shikijs/rehype/core';
 import { bundledLanguages, createHighlighter, type BundledLanguage, type Highlighter } from 'shiki/bundle/full';
+import { type Nullish } from '../utils';
 
 
 
@@ -82,7 +84,7 @@ export const remarkCodeblock: unified.Plugin<void[], mdast.Root> = () => {
             node.data = {
                 hProperties: {
                     "data-lang": node.lang
-                }
+                },
             }
         })
 
@@ -141,6 +143,7 @@ export const remarkHeading: unified.Plugin<any, mdast.Root> = () => {
                     id: "h_" + slugified,
                     className: ["md-heading"]
                 }
+
             }
 
         })
@@ -153,6 +156,44 @@ export const remarkAnchorHeading: unified.Plugin<any, mdast.Root> = () => {
         visit(tree, "link", (node) => {
             if (!node.url.startsWith("#")) return
             node.url = "#h_" + node.url.slice(1)
+        })
+    }
+}
+
+
+
+declare module 'hast' {
+    interface Data {
+        lang?: Nullish<string>
+    }
+}
+
+export const keepCustomMeta: unified.Plugin<any, hast.Root> = () => {
+
+    return (tree) => {
+        visit(tree, "element", (node) => {
+            let data = node.data ?? {}
+
+            if (node.tagName === "code") {
+                data.lang = node.properties["data-lang"] as Nullish<string>
+            }
+
+
+
+            node.data = data
+
+
+        })
+    }
+}
+export const writeCustomAttrs: unified.Plugin<any, hast.Root> = () => {
+
+    return (tree) => {
+        visit(tree, "element", (node) => {
+            if (node.tagName == "code") {
+                console.log(node.data?.lang)
+                node.properties["data-lang"] = node.data?.lang || undefined
+            }
         })
     }
 }
@@ -184,8 +225,11 @@ export async function render_hast(content: string) {
         .use(remarkDirective)
         .use(remarkIconDirective)
         .use(remarkRehype, { allowDangerousHtml: true })
+        .use(keepCustomMeta)
         .use(rehypeShikiFromHighlighter, highlighter, {
-            theme: "github-dark"
+            theme: "github-dark",
+            addLanguageClass: true,
         })
+        .use(writeCustomAttrs)
     return await processor.run(processor.parse(content));
 }
