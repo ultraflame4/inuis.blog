@@ -66,6 +66,7 @@
   },
   "imports": {
     "#lib": "./src/lib/index.js",
+    "#lib/markdown": "./src/lib/markdown/index.js",
     "#lib/*": "./src/lib/*"
   }
 }
