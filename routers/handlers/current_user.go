@@ -115,6 +115,36 @@ func (a *ApiHandler) ListPosts(c *gin.Context) {
 
 }
 
+// / Returns only the post hids. Pagination not required.
+func (a *ApiHandler) ListPostsForExport(c *gin.Context) {
+
+	user, _ := meta.GetSession(c)
+	db := a.db
+
+	sql := gorm.G[models.Post](db).
+		Where("user_id = ?", user.ID)
+
+	posts, err := sql.Find(c.Request.Context())
+	if err != nil {
+		c.AbortWithStatus(http.StatusInternalServerError)
+		return
+	}
+
+	type Response struct {
+		Items []string `json:"items"`
+	}
+
+	items := make([]string, 0, len(posts))
+	for _, post := range posts {
+		items = append(items, post.HID)
+	}
+
+	c.JSON(http.StatusOK, Response{
+		Items: items,
+	})
+
+}
+
 // Get a private post by id. Note that this also works for public posts.
 func (a *ApiHandler) GetPost(c *gin.Context) {
 	user, _ := meta.GetSession(c)

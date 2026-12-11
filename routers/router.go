@@ -78,6 +78,7 @@ func InitRouter(db *gorm.DB, frontendFS embed.FS) *gin.Engine {
 		_me.GET("/posts/:hid", handlers.GetPost)
 		_me.DELETE("/posts/:hid", handlers.DeletePost)
 		_me.GET("/posts", handlers.ListPosts)
+		_me.GET("/export/list-posts", handlers.ListPostsForExport)
 		_me.POST("/posts/:hid/publish", handlers.PublishPost)
 	}
 	{
