@@ -157,9 +157,7 @@ export const remarkAnchorHeading: unified.Plugin<any, mdast.Root> = () => {
     }
 }
 
-
-
-export async function render_md(content: string) {
+export async function render_hast(content: string) {
 
     if (highlighter == null) {
         highlighter = await createHighlighter({
@@ -170,22 +168,7 @@ export async function render_md(content: string) {
     }
 
 
-    const processor = unified.unified()
-        .use(remarkParse)
-        .use(remarkFrontmatter, ['yaml', 'toml'])
-        .use(remarkExtractFrontmatter)
-        .use(remarkCodeblock)
-        .use(remarkDirective)
-        .use(remarkIconDirective)
-        .use(remarkRehype, { allowDangerousHtml: true })
-        .use(rehypeShikiFromHighlighter, highlighter, {
-            theme: "github-dark"
-        })
-        .use(rehypeStringify, { allowDangerousHtml: true })
-    return await processor.process(content);
-}
 
-export function render_hast(content: string) {
     const processor = unified.unified()
         .use(remarkParse)
         .use(remarkFrontmatter, ['yaml', 'toml'])
@@ -201,7 +184,8 @@ export function render_hast(content: string) {
         .use(remarkDirective)
         .use(remarkIconDirective)
         .use(remarkRehype, { allowDangerousHtml: true })
-
-    // .use(rehypeStringify, { allowDangerousHtml: true })
-    return processor.runSync(processor.parse(content));
+        .use(rehypeShikiFromHighlighter, highlighter, {
+            theme: "github-dark"
+        })
+    return await processor.run(processor.parse(content));
 }

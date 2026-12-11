@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { cn } from 'cn';
-	import { highlightCode, render_hast as render_hast } from './markdown';
+	import { render_hast as render_hast } from './markdown';
 	import { onMount } from 'svelte';
-    import MarkdownNode from "./MarkdownNode.svelte"
+	import MarkdownNode from './MarkdownNode.svelte';
 
 	interface Props {
 		source: string;
@@ -10,13 +10,18 @@
 	}
 
 	const { source, class: _class }: Props = $props();
-	let tree = $derived(render_hast(source));
 
-	$effect(()=>{
-	    setTimeout(()=>highlightCode())
-	})
+	let tree_promise = $derived(render_hast(source));
+
+	$effect(() => {
+		// setTimeout(()=>highlightCode())
+	});
 </script>
 
 <div class={cn('md-content h-fit max-w-full overflow-hidden', _class)}>
-    <MarkdownNode node={tree}/>
+	{#await tree_promise}
+		Loading markdown...
+	{:then tree}
+		<MarkdownNode node={tree} />
+	{/await}
 </div>
