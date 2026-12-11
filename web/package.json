@@ -19,8 +19,9 @@
     "@sveltejs/kit": "^3.0.0",
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
     "@tailwindcss/vite": "^4.3.3",
+    "@types/hast": "^3.0.5",
     "@types/lodash-es": "^4.17.12",
-    "hast": "^0.0.2",
+    "@types/mdast": "^4.0.4",
     "lodash-es": "^4.18.1",
     "prettier": "^3.9.9",
     "prettier-plugin-svelte": "^4.1.1",
@@ -38,8 +39,7 @@
     "typescript": "^6.0.3",
     "unified": "^11.0.5",
     "vfile-matter": "^5.0.1",
-    "vite": "^8.3.2",
-    "@types/mdast": "^4.0.4"
+    "vite": "^8.3.2"
   },
   "dependencies": {
     "@codemirror/commands": "^6.11.1",
