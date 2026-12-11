@@ -34,8 +34,6 @@
 		handleSave
 	}: Props = $props();
 
-	let showPreview = $state(false);
-
 	const theme = new Compartment();
 	const darkTheme = githubDark;
 	const lightTheme = githubLight;

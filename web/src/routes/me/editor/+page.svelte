@@ -5,7 +5,7 @@
 	import { api } from '#lib/api.js';
 	// namespace import required for tree shaking
 
-	import {MarkdownContent} from '#lib/markdown';
+	import { MarkdownContent } from '#lib/markdown';
 
 	import Editor from '#lib/Editor.svelte';
 
@@ -14,6 +14,8 @@
 	let content_offset = $state(data.content_offset);
 	let post_hid = $derived(data.post_hid);
 	let published = $derived(data.published);
+
+	let elementPreview: HTMLDivElement;
 
 	let showPreview = $state(false);
 	let is_new = $derived(post_hid == null);
@@ -111,6 +113,16 @@
 		showPreview = x;
 		let raw = view?.state.doc.toString() ?? '';
 		preview_content = raw.slice(content_offset);
+
+		if (view) {
+			let target = showPreview ? view.scrollDOM.scrollTop : elementPreview.scrollTop;
+			setTimeout(() => {
+				elementPreview.scrollTop = target;
+				if (view) {
+					view.scrollDOM.scrollTop = target;
+				}
+			});
+		}
 	}
 	const warn_unsaved = (e: BeforeUnloadEvent) => {
 		if (unsaved_changes) {
@@ -131,7 +143,7 @@
 	});
 </script>
 
-<svelte:window on:beforeunload={warn_unsaved}></svelte:window>
+<svelte:window on:beforeunload={warn_unsaved} />
 
 <main
 	class="absolute grid size-full overflow-hidden p-4"
@@ -177,10 +189,11 @@
 
 	<div
 		id="preview"
-		class="m-0 w-full overflow-auto rounded-lg border px-4"
+		class="m-0 w-full overflow-y-auto rounded-lg border px-4"
 		class:hidden={!showPreview}
+		bind:this={elementPreview}
 	>
-		<MarkdownContent source={preview_content} class="w-full"/>
+		<MarkdownContent source={preview_content} class="w-full overflow-visible" />
 	</div>
 	<div class="mt-4 flex flex-wrap gap-3 text-sm">
 		<button class="btn" disabled={saving_post != null || deleting_post != null} onclick={save_post}>
