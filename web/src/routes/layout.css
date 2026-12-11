@@ -123,9 +123,9 @@ kbd {
 }
 
 @utility btn{
-    @apply border-divider border px-3 py-1 bg-paper-muted hover:bg-paper-subtle;
+    @apply border-divider border px-2 py-1 bg-paper-muted hover:bg-paper-subtle;
 }
-/*Add tiny adjustment fixes to element with .btn class that are especially small*/
+/*Tiny buttons*/
 @utility btn-tiny {
     @apply pt-1.5;
 }

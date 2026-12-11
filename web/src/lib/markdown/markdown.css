@@ -83,7 +83,7 @@ h6.md-heading {
 }
 
 .md-content pre:not(.md-escape) {
-    @apply bg-paper-muted p-2 rounded-md my-4 overflow-auto border
+    @apply p-2 overflow-auto
 }
 
 .md-content code {

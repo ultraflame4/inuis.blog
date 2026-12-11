@@ -168,39 +168,25 @@ declare module 'hast' {
     }
 }
 
-export const readLangData: unified.Plugin<any, hast.Root> = () => {
-
+export const parseLangData: unified.Plugin<any, hast.Root> = () => {
     return (tree) => {
-        visit(tree, "element", (node, _, parent) => {
-
-            if (parent?.type !== "element") return;
-
-
-            let data = parent.data ?? {}
-
-            if (node.tagName === "code") {
-                data.lang = node.properties["data-lang"] as Nullish<string>
-            }
+        visit(tree, "element", (node, _idx, parent) => {
 
 
 
-            parent.data = data
-
-
-        })
-    }
-}
-export const writeCustomAttrs: unified.Plugin<any, hast.Root> = () => {
-
-    return (tree) => {
-        visit(tree, "element", (node) => {
-            if (node.tagName == "pre") {
-                console.log(node.data?.lang, 'w')
-                node.data = {
-                    meta: "lang=" + node.data?.lang
+            if (node.tagName === "code" && parent?.type == "element") {
+                let _c = (node.properties['class'] ?? []) as string[] | string
+                let class_arr = Array.isArray(_c) ? _c : _c.split(" ")
+                let lang_cls = class_arr.find(x => x.startsWith("language-"))
+                let lang = _.trimStart(lang_cls, "language-")
+                parent.data = {
+                    ...parent.data,
+                    lang
                 }
-                node.properties["data-lang"] = node.data?.lang || undefined
+
             }
+
+
         })
     }
 }
@@ -232,14 +218,10 @@ export async function render_hast(content: string) {
         .use(remarkDirective)
         .use(remarkIconDirective)
         .use(remarkRehype, { allowDangerousHtml: true })
-        .use(readLangData)
-        .use(writeCustomAttrs)
         .use(rehypeShikiFromHighlighter, highlighter, {
             theme: "github-dark",
-            addLanguageClass: true,
-            // parseMetaString: (s, node, tree) => {
-            //     return null
-            // }
+            addLanguageClass: true
         })
+        .use(parseLangData)
     return await processor.run(processor.parse(content));
 }

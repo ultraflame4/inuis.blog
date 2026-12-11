@@ -14,11 +14,17 @@
 	const children = () => (node as any)?.children ?? [];
 
 	function asProps(properties: hast.Element['properties']): any {
+		let className: string =
+			(Array.isArray(properties.className)
+				? properties.className.join(' ')
+				: properties.className) ?? '';
+
+		//@ts-ignore
+		let class_: string =
+			(Array.isArray(properties.class) ? properties.class.join(' ') : properties.class) ?? '';
 		return {
 			id: properties.id,
-			class: Array.isArray(properties.className)
-				? properties.className.join(' ')
-				: properties.className,
+			class: [class_, className].join(' ').trim(),
 
 			title: properties.title,
 			style: properties.style,
@@ -94,21 +100,16 @@
 			{/each}
 		</svelte:element>
 	{:else if node.tagName == 'pre'}
-		<div class="md-escape group relative">
-			<div
-				class="md-escape absolute top-1.5 right-2 text-xs opacity-0 drop-shadow-2xl group-hover:opacity-100"
-			>
-				<button
-					class="md-escape relative my-0 btn border-divider btn-tiny font-mono"
-					onclick={selectCode}
-				>
+		<div class="md-escape group relative rounded-md border my-4">
+			<div class="md-escape flex items-center gap-1 border-b border-divider p-1.5">
+				<div class="md-escape mr-auto bg-paper px-2 text-ink-muted">{node.data?.lang}</div>
+				<button class="md-escape my-0 btn btn-tiny rounded-sm font-mono text-xs" onclick={selectCode}>
 					Select
 				</button>
-				<CopyButton text={'wip'} />
+				<CopyButton text={'wip'} class="text-xs rounded-sm" />
 			</div>
 
 			<svelte:element this={'pre'} {...ele_props}>
-			{JSON.stringify(ele_props)}
 				{#each children() as child}
 					{@render _self(child)}
 				{/each}
