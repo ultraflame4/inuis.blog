@@ -41,7 +41,7 @@
 	}
 </script>
 
-<main class="m-4 space-y-4 flow-root">
+<main class="m-4 flow-root space-y-4">
 	<h2 class="text-xl font-bold">Account Details</h2>
 	<p class="">Username: <code>{data.user.Username}</code></p>
 	<p class="">
@@ -72,10 +72,7 @@
 						prefix="Connected"
 						disabled
 					/>
-					<button
-						onclick={() => disconnectProvider(p)}
-						class="btn btn-danger h-fit"
-					>
+					<button onclick={() => disconnectProvider(p)} class="h-fit btn btn-danger">
 						Disconnect
 					</button>
 				{:else}
@@ -90,10 +87,10 @@
 		any other form of integration. (i.e cross-posting etc.)
 	</p>
 
-
-	<h2 class="text-xl font-bold mb-4">Advanced Options</h2>
+	<h2 class="mb-4 text-xl font-bold">Advanced Options</h2>
 	<ul class="space-y-4">
-		<li class="btn btn-danger w-fit"><a href="/api/me/logout/all">Logout Everywhere</a></li>
-		<li class="btn btn-danger w-fit"><a href="/todo">Delete Account</a></li>
+		<li class="w-fit btn"><a href="/me/export" target="_blank">Export Posts</a></li>
+		<li class="w-fit btn btn-danger"><a href="/api/me/logout/all">Logout Everywhere</a></li>
+		<li class="w-fit btn btn-danger"><a href="/todo">Delete Account</a></li>
 	</ul>
 </main>

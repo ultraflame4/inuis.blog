@@ -95,6 +95,16 @@ export namespace api {
         const results: Paginated<PostSummary, "posts"> = await resp.json();
         return results;
     }
+    export async function listExportUserPosts(f: FetchLike, user_hid: string): Promise<{ items: string[] }> {
+
+        const resp = await f("/api/me/export/list-posts");
+        if (!resp.ok) {
+            console.error("Failed to fetch user posts. \nStatus: " + resp.status, "\nBody:\n" + await resp.text())
+            throw new Error('Failed to fetch user posts');
+        }
+
+        return await resp.json();
+    }
     export async function deletePost(f: FetchLike, id: string): Promise<void> {
         const resp = await f(`/api/me/posts/${id}`, { method: 'DELETE' });
         if (!resp.ok) {
