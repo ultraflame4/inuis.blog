@@ -157,10 +157,16 @@
 			{/each}
 		</div>
 	{:else}
-		<div class=" text-center font-mono space-y-2 mt-8">
-			<h3 class="text-danger my-4">[Error: Game Over]</h3>
+		<div class=" mt-8 space-y-2 text-center font-mono">
+			<h3 class="my-4 text-danger">[Error: Game Over]</h3>
 			<p>No identity providers detected.</p>
-			<p>Please contact the administrator to recover access.</p>
+			<p>Please contact an administrator with the details below to recover access.</p>
+			<div class="w-fit mx-auto bg-paper-muted p-4 border-paper-subtle border">
+				<pre class="text-left">
+<code>email: {queries.get("email")}
+sub: {queries.get("sub")}
+issuer: {queries.get("issuer")}</code></pre>
+			</div>
 		</div>
 	{/if}
 
