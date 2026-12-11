@@ -144,6 +144,9 @@ export const remarkHeading: unified.Plugin<any, mdast.Root> = (output_headings: 
     return (tree) => {
         visit(tree, "heading", (node) => {
             const text_content = node.children.reduce((a, b) => a + (b.type == "text" ? b.value : ''), "")
+
+            if (text_content == "") return
+
             const slugified = _.kebabCase(text_content)
             const id = "h_" + slugified
             output_headings.push({
