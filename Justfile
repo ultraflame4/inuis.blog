@@ -8,7 +8,7 @@ _:
 [parallel]
 dev: _dev-server-proxied (client "dev")
 
-[env("PROXIED_ADDR", "localhost:5173")]
+[env("PUBLIC_ADDR", "localhost:5173")]
 _dev-server-proxied:
     go run .
 
@@ -43,14 +43,14 @@ image-run:
     echo http://localhost:5173
     _run_docker_ctn
 
-[env("PROXIED_ADDR", "localhost:5173")]
+[env("PUBLIC_ADDR", "localhost:5173")]
 _run_docker_ctn:
     env | grep -i OIDC_ > .env.docker
     docker run  \
         --env-file .env.docker  \
         -e HOST \
         -e PORT \
-        -e PROXIED_ADDR \
+        -e PUBLIC_ADDR \
         -e DATA_DIR \
         -e COPYRIGHT_NAME \
         -e DATABASE_DRIVER \

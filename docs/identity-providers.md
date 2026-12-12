@@ -35,4 +35,4 @@ When setting up your OIDC application, register these as the redirect/callback U
 http://<server-addr>/api/oidc/<name>/callback
 ```
 
-The `<name>` must match the one used in your environment variables (lowercase). Set `PROXIED_ADDR` if the server sits behind a reverse proxy.
+The `<name>` must match the one used in your environment variables (lowercase). Set `PUBLIC_ADDR` if the server sits behind a reverse proxy.
