@@ -4,6 +4,8 @@ A tiny, no-nonsense, fast blogging platform written in Go.
 
 No trackers, minimal JavaScript, and some CSS. Self-hostable, cheap to run, and feels private.
 
+[Demo](https://inuis-blog.vercel.app)
+
 ## Key Goals
 
 - **Self-hostable** — easily self hostable as a single binary.
