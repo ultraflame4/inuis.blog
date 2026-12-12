@@ -1,0 +1,12 @@
+node_modules
+**/node_modules
+
+.env
+*.db
+
+.DS_Store
+build/
+dist/*
+bin/
+temp/
+.env.docker

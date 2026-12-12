@@ -6,3 +6,4 @@ build/
 dist/*
 bin/
 temp/
+.env.docker
