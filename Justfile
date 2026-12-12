@@ -44,4 +44,4 @@ build-x: build
 image-run:
     docker build -t inuis:dev . --progress=plain
     echo http://localhost:8080
-    docker run -p 8080:8000 --name inuis-test inuis:dev
+    docker run -p 8080:8000 --rm --name inuis-test inuis:dev
