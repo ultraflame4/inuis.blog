@@ -6,8 +6,6 @@ RUN apt-get update \
     && apt-cache policy just
 # Install build dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    nodejs \
-    npm \
     git \
     build-essential \
     pkg-config \
@@ -16,9 +14,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 
 COPY --from=ghcr.io/casey/just:latest /just /usr/local/bin/
+COPY --from=node:24-trixie /usr/local/ /usr/local/
 
 RUN just --version
 RUN node --version
+RUN npm --version
 
 
 
