@@ -30,17 +30,29 @@ func ExpireSessions(db *gorm.DB, ctx context.Context) error {
 	return err
 }
 
-func CreateSession(db *gorm.DB, ctx context.Context, userID uint) (*models.UserSession, error) {
+
+/// Returns the:
+// 1. client's session token to set.
+// 2. User session object.
+// 3. any errors
+// 
+// A session token is 2 things:
+// 1. original -> Kept by client
+// 2. Token (original hashed) -> Stored in database
+// 
+// Even if the token is leaked from the database, it is still safe as clients will need the original to use it.
+func CreateSession(db *gorm.DB, ctx context.Context, userID uint) (*string, *models.UserSession, error) {
 	token, err := RandString(128)
+	token_hash := HashToken(token)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	session := models.UserSession{
 		UserID: userID,
-		Token:  token,
+		Token:  token_hash,
 	}
 	err = db.Create(&session).Error
-	return &session, err
+	return &token, &session, err
 }
 
 func DeleteSession(db *gorm.DB, ctx context.Context, sessionID uint) error {

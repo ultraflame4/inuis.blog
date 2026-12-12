@@ -285,18 +285,18 @@ func (a *ApiHandler) AcceptOAuthCallback(c *gin.Context) {
 	}
 
 	// Revoke any existings session from same browser / cookie
-	session, aborted := a.loginUserSession(ctx, c, user)
+	user_token, _, aborted := a.loginUserSession(ctx, c, user)
 	if aborted {
 		return
 	}
 
-	c.SetCookie("session_token", string(session.Token), a.config.MaxSessionAge, "", "", false, true)
+	c.SetCookie(middlewares.COOKIE_SESSION_TOKEN, app.StringOrEmpty(user_token), a.config.MaxSessionAge, "", "", false, true)
 	c.Redirect(http.StatusFound, "/me")
 
 }
 
 // Logins and creates the user ssession
-func (a *ApiHandler) loginUserSession(ctx context.Context, c *gin.Context, user models.User) (*models.UserSession, bool) {
+func (a *ApiHandler) loginUserSession(ctx context.Context, c *gin.Context, user models.User) (*string, *models.UserSession, bool) {
 	if existing_session, err := c.Cookie("session_token"); err == nil {
 		slog.Debug("Revoking existing session with token: " + existing_session)
 		if err := app.RevokeSessionToken(a.db, ctx, existing_session); err != nil {
@@ -305,14 +305,14 @@ func (a *ApiHandler) loginUserSession(ctx context.Context, c *gin.Context, user 
 	}
 	// Create user session
 	slog.Debug("Creating session for user: " + user.Username)
-	session, err := app.CreateSession(a.db, c.Request.Context(), user.ID)
+	user_token, session, err := app.CreateSession(a.db, c.Request.Context(), user.ID)
 	if err != nil {
 		c.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{
 			"error": "Failed to create session: " + err.Error(),
 		})
-		return nil, true
+		return nil, nil, true
 	}
-	return session, false
+	return user_token, session, false
 }
 
 // Handle errors when fetching existing user's identity
@@ -337,16 +337,16 @@ func (*ApiHandler) handleIdentityError(err error, existing_issuers []string, con
 				allowed_providers.WriteString(provider_name)
 			}
 
-			params := url.Values{};
-			params.Set("reason","bad_identity")
-			params.Set("allowed",allowed_providers.String())
-			params.Set("email",userInfo.Email)
-			params.Set("sub",userInfo.Subject)
-			params.Set("issuer",conf.Issuer)
+			params := url.Values{}
+			params.Set("reason", "bad_identity")
+			params.Set("allowed", allowed_providers.String())
+			params.Set("email", userInfo.Email)
+			params.Set("sub", userInfo.Subject)
+			params.Set("issuer", conf.Issuer)
 
 			// Identity not registered.
 			// Should reject oauth, ask user to login with correct identity first, then connect provider when logged in
-			c.Redirect(http.StatusFound, fmt.Sprintf("/failure?%s",params.Encode()))
+			c.Redirect(http.StatusFound, fmt.Sprintf("/failure?%s", params.Encode()))
 			return
 		}
 		// Edge case here, the user has this identity registered but with as different subject.

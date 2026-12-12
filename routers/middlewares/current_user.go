@@ -16,11 +16,13 @@ const COOKIE_SESSION_TOKEN string = "session_token"
 func CurrentUser(db *gorm.DB) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		sid, err := c.Cookie(COOKIE_SESSION_TOKEN)
+		// Convert the original to the hashed token
+		token := app.HashToken(sid)
 		if err != nil || sid == "" {
 			c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"error": "User not authenticated"})
 			return
 		}
-		if session := app.GetSession(db, c.Request.Context(), sid); session != nil {
+		if session := app.GetSession(db, c.Request.Context(), token); session != nil {
 			s := *session
 			c.Set("user_session", s)
 			c.Next()
