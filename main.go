@@ -75,7 +75,10 @@ func main() {
 	}
 
 	if app_config.AUTO_INIT{
+		slog.Warn("AUTO_INIT is enabled. Disable it (`AUTO_INIT=false`) for production edge deployments.")
 		init_app_db(db)	
+	} else {
+		slog.Info("Auto init is disabled. [EDGE_MODE]")
 	}
 	
 	router := routers.InitRouter(db, frontendFS)
