@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"log/slog"
 	"os"
-	"regexp"
 	"strings"
 
 	"github.com/coreos/go-oidc"
@@ -31,7 +30,7 @@ func FindProviderName(issuer_url string) string {
 func RegisterOIDCProviders(ctx context.Context) {
 	logger := slog.With("logger", "register_oidc")
 	server_addr := GetConfig().PublicServerAddr()
-	
+
 	loadedProviders = make(map[string]OidcProvider)
 	issuer2ProviderName = make(map[string]string)
 	for _, env := range os.Environ() {
