@@ -298,10 +298,10 @@ func (a *ApiHandler) AcceptOAuthCallback(c *gin.Context) {
 
 // Logins and creates the user ssession
 func (a *ApiHandler) loginUserSession(ctx context.Context, c *gin.Context, user models.User) (*string, *models.UserSession, bool) {
-	if original, err := c.Cookie(middlewares.COOKIE_SESSION_TOKEN); err == nil {
-		session_token := app.HashToken(original)
-		slog.Debug("Revoking existing session with token: " + session_token)
-		if err := app.RevokeSessionToken(a.db, ctx, session_token); err != nil {
+	if sid, err := c.Cookie(middlewares.COOKIE_SESSION_TOKEN); err == nil {
+		token := app.HashToken(sid)
+		slog.Debug("Revoking existing session with token: " + token)
+		if err := app.RevokeSessionToken(a.db, ctx, token); err != nil {
 			slog.Warn("Failed to revoke existing session: " + err.Error())
 		}
 	}
