@@ -26,3 +26,13 @@ OIDC_GOOGLE_CLIENT_SECRET="...your google client secret..."
 ```
 
 Users can then log in at `/login/google` or `/login/GOOGLE`.
+
+## Registering with the Identity Provider
+
+When setting up your OIDC application, register these as the redirect/callback URL:
+
+```
+http://<server-addr>/api/oidc/<name>/callback
+```
+
+The `<name>` must match the one used in your environment variables (lowercase). Set `PUBLIC_ADDR` if the server sits behind a reverse proxy.

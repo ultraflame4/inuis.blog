@@ -32,10 +32,10 @@ func getEnvOrNil(key string) *string {
 type Config struct {
 	Host string
 	Port string
-	// Effective Public Address of this server after it has been proxied.
+	// Public Address of this server accessed by the user. (i.e after proxies)
 	// This defaults to nil
-	// This is used to create URLs for OAuth redirects for the User client (browsers)
-	ProxiedAddress *string
+	// This is used to create the URLs for Identity provider to redirects to after the user authenticates.
+	PublicAddress *string
 	DataDirectory  string
 	MaxSessionAge  int
 
@@ -114,7 +114,7 @@ func readConfigFromEnv() Config {
 	c := Config{
 		Host:              getEnv("HOST", "localhost"),
 		Port:              getEnv("PORT", "8080"),
-		ProxiedAddress:    getEnvOrNil("PROXIED_ADDR"),
+		PublicAddress:    getEnvOrNil("PUBLIC_ADDR"),
 		DataDirectory:     getEnv("DATA_DIR", "/data"),
 		MaxSessionAge:     sessionMaxAge(),
 		BrandName:         BrandName,
@@ -160,11 +160,11 @@ func (c *Config) ServerAddress() string {
 // is redirected to the proxy address instead of the server address.
 // ```example
 // // Using vite proxy. All oauth2 callbacks will be redirected to `localhost:5173`, which is then proxied to the server address `localhost:8080`.
-// PROXIED_ADDR=localhost:5173
+// PUBLIC_ADDR=localhost:5173
 // ```
 func (c *Config) PublicServerAddr() string {
-	if c.ProxiedAddress != nil {
-		return strings.TrimSuffix(*c.ProxiedAddress, "/")
+	if c.PublicAddress != nil {
+		return strings.TrimSuffix(*c.PublicAddress, "/")
 	}
 	return c.ServerAddress()
 }
