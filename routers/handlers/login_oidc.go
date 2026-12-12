@@ -58,7 +58,8 @@ func pkceChallenge(verifier string) string {
 // Returns (user session, aborted)
 func (a *ApiHandler) checkSession(c *gin.Context) (*models.UserSession, bool) {
 	sid, _ := c.Cookie(middlewares.COOKIE_SESSION_TOKEN)
-	s := app.GetSession(a.db, c.Request.Context(), sid)
+	token := app.HashToken(sid)
+	s := app.GetSession(a.db, c.Request.Context(), token)
 	if s == nil {
 		c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{
 			"error": "User not logged in.",
@@ -297,9 +298,10 @@ func (a *ApiHandler) AcceptOAuthCallback(c *gin.Context) {
 
 // Logins and creates the user ssession
 func (a *ApiHandler) loginUserSession(ctx context.Context, c *gin.Context, user models.User) (*string, *models.UserSession, bool) {
-	if existing_session, err := c.Cookie("session_token"); err == nil {
-		slog.Debug("Revoking existing session with token: " + existing_session)
-		if err := app.RevokeSessionToken(a.db, ctx, existing_session); err != nil {
+	if original, err := c.Cookie(middlewares.COOKIE_SESSION_TOKEN); err == nil {
+		session_token := app.HashToken(original)
+		slog.Debug("Revoking existing session with token: " + session_token)
+		if err := app.RevokeSessionToken(a.db, ctx, session_token); err != nil {
 			slog.Warn("Failed to revoke existing session: " + err.Error())
 		}
 	}
