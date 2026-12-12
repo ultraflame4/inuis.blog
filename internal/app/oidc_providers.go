@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"log/slog"
 	"os"
+	"regexp"
 	"strings"
 
 	"github.com/coreos/go-oidc"
@@ -30,7 +31,10 @@ func FindProviderName(issuer_url string) string {
 func RegisterOIDCProviders(ctx context.Context) {
 	logger := slog.With("logger", "register_oidc")
 	server_addr := GetConfig().PublicServerAddr()
-
+	if !regexp.MustCompile(`^https?://`).MatchString(server_addr) {
+		server_addr = "https://" + server_addr
+	}
+	
 	loadedProviders = make(map[string]OidcProvider)
 	issuer2ProviderName = make(map[string]string)
 	for _, env := range os.Environ() {
@@ -52,7 +56,8 @@ func RegisterOIDCProviders(ctx context.Context) {
 				ClientID: client_id,
 			}
 			verifier := provider.Verifier(&oidcConfig)
-			redirectURL := fmt.Sprintf("http://%s/api/oidc/%s/callback", server_addr, strings.ToLower(oidc_name))
+
+			redirectURL := fmt.Sprintf("%s/api/oidc/%s/callback", server_addr, strings.ToLower(oidc_name))
 			config := oauth2.Config{
 				ClientID:     client_id,
 				ClientSecret: os.Getenv("OIDC_" + oidc_name + "_CLIENT_SECRET"),
@@ -99,17 +104,16 @@ func (p *OidcProvider) RemoveFromUser(db *gorm.DB, ctx context.Context, userID u
 	return err
 }
 
-func ListUserIdentities(userId uint, db *gorm.DB, ctx context.Context) ([]models.UserIdentity, error){
+func ListUserIdentities(userId uint, db *gorm.DB, ctx context.Context) ([]models.UserIdentity, error) {
 	return gorm.G[models.UserIdentity](db).Where("user_id = ?", userId).Find(ctx)
 }
 
-
 // Similar to ListUserIdentities, but will convert it into provider names.
-// 
+//
 // More accurate as inactive identities (identities, for providers that aren't loaded) will not be returned.
-func ListUserProviders(userId uint, db *gorm.DB, ctx context.Context) ([]string, error){
+func ListUserProviders(userId uint, db *gorm.DB, ctx context.Context) ([]string, error) {
 	results, err := gorm.G[models.UserIdentity](db).Where("user_id = ?", userId).Find(ctx)
-	if err != nil{
+	if err != nil {
 		return nil, err
 	}
 	providers := []string{}

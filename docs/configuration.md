@@ -44,7 +44,7 @@ See [GORM docs](https://gorm.io/docs/connecting_to_the_database.html) for full D
 |---|---|---|
 | `HOST` | `localhost` | Address the server binds to. |
 | `PORT` | `8080` | Port the server listens on. |
-| `PUBLIC_ADDR` | *(none)* | Public-facing address when behind a reverse proxy. Used for OAuth redirect URLs so the browser is sent to the proxy, not the backend. Example: `localhost:5173` (Vite dev proxy). |
+| `PUBLIC_ADDR` | *(none)* | Public-facing address when behind a reverse proxy. Used for OAuth redirect URLs so the browser is sent to the proxy, not the backend. Example: `http://localhost:5173` (Vite dev proxy).  If address does not include a protocol, `https` is added for OAuth redirects.|
 | `DATA_DIR` | `/data` | Directory for runtime data. SQLite databases are stored relative to this path. Created automatically if missing. |
 | `AUTO_INIT` | `true` | Auto-migrates the database and initializes admin users on startup. Set to `false` in multi-server deployments. |
 
