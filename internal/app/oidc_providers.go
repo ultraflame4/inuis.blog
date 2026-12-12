@@ -31,9 +31,6 @@ func FindProviderName(issuer_url string) string {
 func RegisterOIDCProviders(ctx context.Context) {
 	logger := slog.With("logger", "register_oidc")
 	server_addr := GetConfig().PublicServerAddr()
-	if !regexp.MustCompile(`^https?://`).MatchString(server_addr) {
-		server_addr = "https://" + server_addr
-	}
 	
 	loadedProviders = make(map[string]OidcProvider)
 	issuer2ProviderName = make(map[string]string)

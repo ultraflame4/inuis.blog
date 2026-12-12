@@ -6,6 +6,7 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strconv"
 	"strings"
 	"sync"
@@ -36,8 +37,8 @@ type Config struct {
 	// This defaults to nil
 	// This is used to create the URLs for Identity provider to redirects to after the user authenticates.
 	PublicAddress *string
-	DataDirectory  string
-	MaxSessionAge  int
+	DataDirectory string
+	MaxSessionAge int
 
 	// Brand name to use for the application
 	BrandName string
@@ -110,11 +111,10 @@ func readConfigFromEnv() Config {
 		autoInit = true
 	}
 
-	
 	c := Config{
 		Host:              getEnv("HOST", "localhost"),
 		Port:              getEnv("PORT", "8080"),
-		PublicAddress:    getEnvOrNil("PUBLIC_ADDR"),
+		PublicAddress:     getEnvOrNil("PUBLIC_ADDR"),
 		DataDirectory:     getEnv("DATA_DIR", "/data"),
 		MaxSessionAge:     sessionMaxAge(),
 		BrandName:         BrandName,
@@ -123,7 +123,7 @@ func readConfigFromEnv() Config {
 		ALLOW_SIGNUP:      allowSignup,
 		DATABASE_DRIVER:   getEnv("DATABASE_DRIVER", "sqlite"),
 		DATABASE_URL:      getEnv("DATABASE_URL", "data.db"),
-		AUTO_INIT:       autoInit,
+		AUTO_INIT:         autoInit,
 	}
 
 	// Ensure data directory exists
@@ -150,6 +150,13 @@ func (c *Config) ServerAddress() string {
 	return fmt.Sprintf("%s:%s", c.Host, c.Port)
 }
 
+func (c *Config) _publicServerAddr() string {
+	if c.PublicAddress != nil {
+		return strings.TrimSuffix(*c.PublicAddress, "/")
+	}
+	return c.ServerAddress()
+}
+
 // Returns the public server address to use.
 //
 // Defaults to the server address if not set.
@@ -163,10 +170,11 @@ func (c *Config) ServerAddress() string {
 // PUBLIC_ADDR=localhost:5173
 // ```
 func (c *Config) PublicServerAddr() string {
-	if c.PublicAddress != nil {
-		return strings.TrimSuffix(*c.PublicAddress, "/")
+	addr := c._publicServerAddr()
+	if !regexp.MustCompile(`^https?://`).MatchString(addr) {
+		addr = "https://" + addr
 	}
-	return c.ServerAddress()
+	return addr
 }
 
 func (c *Config) IsAdminless(db *gorm.DB, ctx context.Context) bool {

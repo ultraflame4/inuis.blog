@@ -50,7 +50,7 @@ func init_app_db(db *gorm.DB){
 
 	Create the initial admin user by opening this URL:
 
-	http://%s
+	%s
 
 	Follow the instructions to complete the setup.
 
