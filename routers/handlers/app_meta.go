@@ -9,7 +9,13 @@ import (
 
 func (a *ApiHandler) GetAppMeta(c *gin.Context) {
 	// If there are no admin users, require an invite code
-	adminless := a.config.IsAdminless(a.db, c.Request.Context())
+	adminless := !a.hasAdmin
+	// If hasAdmin is false, could means whether we have admin is "unknown". We should check first.
+	// Otherwise, if we have admin, can just skip.
+	if adminless {
+		adminless = a.config.IsAdminless(a.db, c.Request.Context())
+		a.hasAdmin = !adminless
+	}
 
 	c.JSON(200, gin.H{
 		"brand_name":          a.config.BrandName,
