@@ -58,15 +58,19 @@ func pkceChallenge(verifier string) string {
 // Returns (user session, aborted)
 func (a *ApiHandler) checkSession(c *gin.Context) (*models.UserSession, bool) {
 	sid, _ := c.Cookie(middlewares.COOKIE_SESSION_TOKEN)
-	token := app.HashToken(sid)
-	s := app.GetSession(a.db, c.Request.Context(), token)
-	if s == nil {
-		c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{
-			"error": "User not logged in.",
-		})
-		return nil, true
+
+	if sid != "" {
+		token := app.HashToken(sid)
+		s := app.GetSession(a.db, c.Request.Context(), token)
+		if s != nil {
+			return s, false
+
+		}
 	}
-	return s, false
+	c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{
+		"error": "User not logged in.",
+	})
+	return nil, true
 }
 
 var oauth2_SelectAccount = oauth2.SetAuthURLParam("prompt", "select_account")
