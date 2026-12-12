@@ -38,3 +38,10 @@ build:
 # Builds and run the binary
 build-x: build
     ./bin/app
+
+
+# Builds and runs the docker image
+image-run:
+    docker build -t inuis:dev .
+    echo http://localhost:8080
+    docker run -p 8080:8000 --name inuis-test inuis:dev
