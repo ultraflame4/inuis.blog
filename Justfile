@@ -44,4 +44,7 @@ build-x: build
 image-run:
     docker build -t inuis:dev . --progress=plain
     echo http://localhost:8080
-    docker run -p 8080:8000 --rm -e HOST=0.0.0.0 --env - --name inuis-test inuis:dev 
+    _run_docker_ctn
+
+_run_docker_ctn:
+    docker run -p 8080:8080 --rm -e HOST=0.0.0.0 --env - --name inuis-test inuis:dev 
