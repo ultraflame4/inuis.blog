@@ -15,6 +15,10 @@ COPY --from=ghcr.io/casey/just:latest /just /usr/local/bin/
 COPY --from=node /usr/local/ /usr/local/
 
 ENV PATH="/usr/local/bin:${PATH}"
+# Required for go-sqlite
+ENV CGO_ENABLED=1
+# Need gcc now
+RUN apk add --no-cache gcc musl-dev
 
 RUN just --version
 RUN node --version
@@ -27,11 +31,15 @@ COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
 
-RUN just configure
+# Install npm deps
+WORKDIR /src/web
+RUN npm ci
+
+WORKDIR /src
 RUN just build
 # Stage 2: Runtime
 FROM alpine:3.21
-RUN apk add --no-cache ca-certificates tzdata
+RUN apk add --no-cache ca-certificates tzdata libgcc
 
 COPY --from=builder /src/bin/app /app
 EXPOSE 8080
