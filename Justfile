@@ -42,6 +42,6 @@ build-x: build
 
 # Builds and runs the docker image
 image-run:
-    docker build -t inuis:dev .
+    docker build -t inuis:dev . --progress=plain
     echo http://localhost:8080
     docker run -p 8080:8000 --name inuis-test inuis:dev

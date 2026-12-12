@@ -2,12 +2,12 @@
 FROM golang:1.27.3-trixie AS builder
 
 ENV DEBIAN_FRONTEND=noninteractive
-
+RUN apt-get update \
+    && apt-cache policy just
 # Install build dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
     nodejs \
     npm \
-    just \
     git \
     build-essential \
     pkg-config \
@@ -15,12 +15,20 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 
+COPY --from=ghcr.io/casey/just:latest /just /usr/local/bin/
+
+RUN just --version
+RUN node --version
+
+
+
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
-RUN just build
 
+RUN just configure
+RUN just build
 # Stage 2: Runtime
 FROM alpine:3.21
 RUN apk add --no-cache ca-certificates tzdata
