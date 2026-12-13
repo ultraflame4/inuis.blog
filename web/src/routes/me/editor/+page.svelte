@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { EditorView } from 'codemirror';
+	import type { EditorView } from 'codemirror';
 	import { asFormData } from '#lib/utils.js';
 	import { beforeNavigate, goto } from '$app/navigation';
 	import { api } from '#lib/api.js';

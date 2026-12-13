@@ -1,10 +1,7 @@
 <script lang="ts">
 	import { api } from '#lib/api.js';
 	import { waitTimeout } from '#lib/utils.js';
-	import { saveAs } from 'file-saver';
-	import * as _ from 'lodash-es';
-	import JSZip from 'jszip';
-	import { onMount } from 'svelte';
+	import { kebabCase } from 'lodash-es';
 
 	let started = $state(false);
 	let fetch_progress = $state(0);
@@ -38,15 +35,20 @@
 		}
 
 		const posts: api.Post[] = await Promise.all(promises);
+
+		const { default: JSZip } = await import('jszip');
 		const zip = new JSZip();
 
 		for (const p of posts) {
-			const slug = _.kebabCase(p.Title);
+			const slug = kebabCase(p.Title);
 			zip.file(`${slug}-${p.hid}.md`, p.Content);
 		}
 
-		const username = _.kebabCase(data.user.Username);
+		const username = kebabCase(data.user.Username);
 		const blob = await zip.generateAsync({ type: 'blob' });
+
+		const { saveAs } = await import('file-saver');
+
 		saveAs(blob, 'export.zip');
 	}
 </script>

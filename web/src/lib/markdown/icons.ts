@@ -1,19 +1,33 @@
 import { addCollection, getIcon } from "@iconify/svelte";
-import { icons as logos } from "@iconify-json/logos";
-import { icons as lucide } from "@iconify-json/lucide";
-import { icons as materialSymbols } from "@iconify-json/material-symbols";
-import { icons as mdi } from "@iconify-json/mdi";
-import { icons as devicon } from "@iconify-json/devicon";
-import { icons as simple } from "@iconify-json/simple-icons";
-import { icons as vscode } from "@iconify-json/vscode-icons";
 
-addCollection(logos);
-addCollection(lucide);
-addCollection(materialSymbols);
-addCollection(mdi);
-addCollection(devicon);
-addCollection(simple);
-addCollection(vscode);
+
+
+export async function load_icons() {
+    console.time("load icons")
+    // any is used here to silence type hints
+    const promises = [
+        import("@iconify-json/logos").then(({ icons }: any) => addCollection(icons)),
+        import("@iconify-json/lucide").then(({ icons }: any) => addCollection(icons)),
+        import("@iconify-json/material-symbols").then(({ icons }: any) => addCollection(icons)),
+        import("@iconify-json/mdi").then(({ icons }: any) => addCollection(icons)),
+        import("@iconify-json/devicon").then(({ icons }: any) => addCollection(icons)),
+        import("@iconify-json/simple-icons").then(({ icons }: any) => addCollection(icons)),
+        import("@iconify-json/vscode-icons").then(({ icons }: any) => addCollection(icons))
+    ]
+    console.timeLog("load icons")
+    await Promise.all(promises)
+}
+let _load_icons: any = null
+
+/// Wait for icons to load. If already loaded, this should resolve immediately.
+export async function waitIconsLoad() {
+    if (_load_icons == null) {
+        _load_icons = load_icons()
+        await _load_icons
+        return
+    }
+    await _load_icons
+}
 
 export function iconToSVG(name: string): string | null {
     const icon = getIcon(name);

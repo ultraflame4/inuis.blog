@@ -4,7 +4,6 @@ import * as unified from 'unified';
 import type * as mdast from 'mdast';
 import type * as hast from 'hast';
 import remarkGfm from 'remark-gfm';
-import * as _ from 'lodash-es';
 // Needed for typesscript support
 import type * as __ from 'remark-directive'
 import remarkParse from 'remark-parse';
@@ -15,13 +14,14 @@ import remarkFrontmatter from 'remark-frontmatter';
 import { matter } from 'vfile-matter';
 
 
-import { getIconUrl } from './icons';
+import { getIconUrl, waitIconsLoad } from './icons';
 
 import { createOnigurumaEngine } from 'shiki/engine/oniguruma';
 import rehypeShikiFromHighlighter from '@shikijs/rehype/core';
 import { bundledLanguages, createHighlighter, type BundledLanguage, type Highlighter } from 'shiki/bundle/full';
 import { type Nullish } from '../utils';
 import rehypeRaw from 'rehype-raw';
+import { dropWhile, kebabCase, trim, trimStart } from 'lodash-es';
 
 
 
@@ -111,11 +111,11 @@ export const remarkAlerts: unified.Plugin<any, mdast.Root> = () => {
 
             let [full, inner] = match
             let variant = inner.toLowerCase()
-            let stripped = _.trim(firstNode.value.slice(full.length), "\n")
+            let stripped = trim(firstNode.value.slice(full.length), "\n")
             firstNode.value = stripped
 
             // Trim the paragraph of newlines and whitespaces
-            firstParagraph.children = _.dropWhile(firstParagraph.children, x => {
+            firstParagraph.children = dropWhile(firstParagraph.children, x => {
                 if (x.type == "break") return true
                 if (x.type == "text" && x.value.length == 0) return true
                 return false
@@ -147,7 +147,7 @@ export const remarkHeading: unified.Plugin<any, mdast.Root> = (output_headings: 
 
             if (text_content == "") return
 
-            const slugified = _.kebabCase(text_content)
+            const slugified = kebabCase(text_content)
             const id = "h_" + slugified
             output_headings.push({
                 id,
@@ -195,7 +195,7 @@ export const parseLangData: unified.Plugin<any, hast.Root> = () => {
                 let _c = (node.properties['class'] ?? []) as string[] | string
                 let class_arr = Array.isArray(_c) ? _c : _c.split(" ")
                 let lang_cls = class_arr.find(x => x.startsWith("language-"))
-                let lang = _.trimStart(lang_cls, "language-")
+                let lang = trimStart(lang_cls, "language-")
                 parent.data = {
                     ...parent.data,
                     lang
@@ -209,7 +209,7 @@ export const parseLangData: unified.Plugin<any, hast.Root> = () => {
 }
 
 export async function render_hast(content: string) {
-
+    await waitIconsLoad()
     if (highlighter == null) {
         highlighter = await createHighlighter({
             themes: ["github-dark"],
