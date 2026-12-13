@@ -1,5 +1,5 @@
-import * as _ from "lodash-es";
 import { asFormData } from "./utils";
+import { debounce } from "lodash-es";
 
 export namespace api {
 
@@ -256,7 +256,7 @@ export namespace api {
         public _update: (f: FetchLike, content: string) => void
         constructor(updater: (meta: PostMetadata) => Promise<void>) {
 
-            this._update = _.debounce(async (f: FetchLike, content: string) => {
+            this._update = debounce(async (f: FetchLike, content: string) => {
                 const data = await this.fetch(f, content)
                 await updater(data)
             }, 200)
