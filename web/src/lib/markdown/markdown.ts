@@ -14,7 +14,7 @@ import remarkFrontmatter from 'remark-frontmatter';
 import { matter } from 'vfile-matter';
 
 
-import { getIconUrl } from './icons';
+import { getIconUrl, waitIconsLoad } from './icons';
 
 import { createOnigurumaEngine } from 'shiki/engine/oniguruma';
 import rehypeShikiFromHighlighter from '@shikijs/rehype/core';
@@ -209,7 +209,7 @@ export const parseLangData: unified.Plugin<any, hast.Root> = () => {
 }
 
 export async function render_hast(content: string) {
-
+    await waitIconsLoad()
     if (highlighter == null) {
         highlighter = await createHighlighter({
             themes: ["github-dark"],

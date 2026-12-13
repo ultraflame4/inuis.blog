@@ -1,12 +1,9 @@
 import { addCollection, getIcon } from "@iconify/svelte";
 
 
-let icons_loaded = false
+
 export async function load_icons() {
-    if (icons_loaded) return
-    icons_loaded = true
-
-
+    console.time("load icons")
     // any is used here to silence type hints
     const promises = [
         import("@iconify-json/logos").then(({ icons }: any) => addCollection(icons)),
@@ -17,10 +14,21 @@ export async function load_icons() {
         import("@iconify-json/simple-icons").then(({ icons }: any) => addCollection(icons)),
         import("@iconify-json/vscode-icons").then(({ icons }: any) => addCollection(icons))
     ]
+    console.timeLog("load icons")
     await Promise.all(promises)
 }
+let _load_icons: any = null
 
-load_icons()
+/// Wait for icons to load. If already loaded, this should resolve immediately.
+export async function waitIconsLoad() {
+    if (_load_icons == null) {
+        _load_icons = load_icons()
+        await _load_icons
+        return
+    }
+    await _load_icons
+}
+
 export function iconToSVG(name: string): string | null {
     const icon = getIcon(name);
     if (!icon) {
